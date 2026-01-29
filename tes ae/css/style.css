@@ -1,0 +1,575 @@
+:root {
+    --bg-dark: #0f121a;
+    --bg-panel: #1a1f2e;
+    --bg-lighter: #252b40;
+
+    --primary: #f59e0b;
+    /* Gold/Orange */
+    --primary-hover: #d97706;
+
+    --accent: #3b82f6;
+    /* Blue for secondary */
+    --success: #10b981;
+    --danger: #ef4444;
+
+    --text-white: #ffffff;
+    --text-gray: #9ca3af;
+
+    --font-heading: 'Exo 2', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: var(--font-body);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Header */
+.app-header {
+    height: 60px;
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1.5rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    color: var(--primary);
+    transform: rotate(-15deg);
+}
+
+.logo-area h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.highlight {
+    color: var(--primary);
+}
+
+.user-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.balance-display {
+    background: var(--bg-dark);
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.1;
+}
+
+.balance-display .label {
+    font-size: 0.7rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.balance-display .amount {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--success);
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-lighter);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+/* Main Grid */
+.game-interface {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    background: var(--bg-dark);
+    height: calc(100vh - 60px - 80px);
+    /* Minus header and footer */
+}
+
+/* Sidebars */
+aside {
+    background: var(--bg-panel);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-header {
+    display: flex;
+    background: var(--bg-lighter);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text-gray);
+    transition: all 0.2s;
+}
+
+.tab.active {
+    background: var(--bg-panel);
+    color: var(--text-white);
+    border-top: 2px solid var(--primary);
+}
+
+.tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Bets List */
+.bets-header-row {
+    display: flex;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bets-header-row span {
+    flex: 1;
+    text-align: center;
+}
+
+.bets-header-row span:first-child {
+    text-align: left;
+}
+
+.bets-header-row span:last-child {
+    text-align: right;
+}
+
+.bets-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.bet-row {
+    display: flex;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+    animation: fadeIn 0.3s ease;
+}
+
+.bet-row span {
+    flex: 1;
+    text-align: center;
+}
+
+.bet-row .user {
+    text-align: left;
+    color: var(--text-gray);
+}
+
+.bet-row .cashout-val {
+    text-align: right;
+    font-weight: 600;
+}
+
+.bet-row .cashout-val.won {
+    color: var(--success);
+}
+
+/* Total Bets Info */
+.total-bets-info {
+    padding: 10px;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Game Area (Center) */
+.game-area {
+    position: relative;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at center, #1b2744 0%, #0f121a 100%);
+}
+
+.canvas-container {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.game-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.multiplier-display {
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--text-white);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.multiplier-display.crashed {
+    color: var(--danger);
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.status-message {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--primary);
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+
+.simulation-history {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    z-index: 10;
+}
+
+.history-chip {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+}
+
+/* Chat */
+.chat-container {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-msg {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.chat-user {
+    color: var(--text-gray);
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+.chat-text {
+    color: var(--text-white);
+}
+
+.chat-input-area {
+    padding: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    gap: 8px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    background: var(--bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 8px;
+    color: var(--text-white);
+    outline: none;
+}
+
+.chat-input-area button {
+    background: var(--primary);
+    border: none;
+    border-radius: 6px;
+    width: 36px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Footer Controls */
+.control-panel {
+    height: 80px;
+    background: var(--bg-panel);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.input-stepper {
+    display: flex;
+    width: 140px;
+}
+
+.input-stepper input {
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var (--text-white);
+    text-align: center;
+    padding: 8px;
+    font-weight: 600;
+    outline: none;
+    border-left: none;
+    border-right: none;
+}
+
+.step-btn {
+    width: 36px;
+    background: var(--bg-lighter);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+}
+
+.step-btn:first-child {
+    border-radius: 6px 0 0 6px;
+    border-right: none;
+}
+
+.step-btn:last-child {
+    border-radius: 0 6px 6px 0;
+    border-left: none;
+}
+
+.quick-bets {
+    display: flex;
+    gap: 4px;
+}
+
+.quick-bets button {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 4px;
+    color: var(--text-gray);
+    font-size: 0.7rem;
+    cursor: pointer;
+    padding: 2px 0;
+}
+
+.quick-bets button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.main-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+}
+
+.btn-bet {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--success);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #059669;
+    transition: all 0.1s;
+}
+
+.btn-bet:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-bet.bg-danger {
+    background: var(--primary);
+    box-shadow: 0 4px 0 var(--primary-hover);
+}
+
+/* Cashout state */
+.btn-bet.bg-waiting {
+    background: var(--danger);
+    box-shadow: 0 4px 0 #b91c1c;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.info-subtext {
+    font-size: 0.75rem;
+    color: var(--text-gray);
+    margin-top: 6px;
+}
+
+/* Switch */
+.toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-lighter);
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background-color: var(--success);
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+.toggle-label {
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .game-interface {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto auto;
+        overflow-y: auto;
+    }
+
+    aside {
+        display: none;
+    }
+
+    /* Hide sidebars on mobile for simplicity, or stack them */
+    .control-panel {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .main-action {
+        width: 140px;
+    }
+
+    .btn-bet {
+        font-size: 1rem;
+        padding: 10px;
+    }
+}

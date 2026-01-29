@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Flyer | Crash Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-plane-departure logo-icon"></i>
+                <h1>High<span class="highlight">Flyer</span></h1>
+            </div>
+            <div class="user-status">
+                <div class="balance-display">
+                    <span class="label">Balance</span>
+                    <span class="amount">$<span id="user-balance">1000.00</span></span>
+                </div>
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="game-interface">
+            <!-- Left Sidebar: Betting Data -->
+            <aside class="sidebar-left">
+                <div class="sidebar-header">
+                    <div class="tab active">All Bets</div>
+                    <div class="tab">My Bets</div>
+                    <div class="tab">Top</div>
+                </div>
+                <div class="bets-header-row">
+                    <span>User</span>
+                    <span>Bet</span>
+                    <span>Cashout</span>
+                </div>
+                <div class="bets-list" id="bets-list">
+                    <!-- Javascript will populate this -->
+                    <div class="bet-row">
+                        <span class="user">Player123</span>
+                        <span class="bet-val">10.00</span>
+                        <span class="cashout-val">-</span>
+                    </div>
+                </div>
+                <div class="total-bets-info">
+                    <span>Total: <span id="total-bets-count">142</span></span>
+                    <span>Amount: <span id="total-bets-amount">4500.00</span></span>
+                </div>
+            </aside>
+
+            <!-- Center: Game Canvas -->
+            <section class="game-area">
+                <div class="canvas-container">
+                    <canvas id="game-canvas"></canvas>
+
+                    <!-- Overlay Elements -->
+                    <div class="game-overlay">
+                        <div class="multiplier-display" id="multiplier-display">1.00x</div>
+                        <div class="status-message" id="status-message">LOADING...</div>
+                    </div>
+
+                    <!-- Recent History Bar (Top of Canvas) -->
+                    <div class="simulation-history">
+                        <div class="history-chip" style="color: #ef4444">1.20x</div>
+                        <div class="history-chip" style="color: #10b981">4.55x</div>
+                        <div class="history-chip" style="color: #a855f7">12.00x</div>
+                        <div class="history-chip" style="color: #ef4444">1.05x</div>
+                        <div class="history-chip" style="color: #10b981">2.30x</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar: Chat -->
+            <aside class="sidebar-right">
+                <div class="sidebar-header">
+                    <div class="tab active"><i class="fa-solid fa-comments"></i> Chat</div>
+                    <div class="tab"><i class="fa-solid fa-users"></i> Online (420)</div>
+                </div>
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-msg">
+                        <span class="chat-user">System:</span>
+                        <span class="chat-text">Welcome to High Flyer!</span>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" placeholder="Type a message...">
+                    <button><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Bottom Controls -->
+        <footer class="control-panel">
+            <div class="control-group">
+                <label>Bet Amount</label>
+                <div class="input-stepper">
+                    <button class="step-btn" id="dec-bet">-</button>
+                    <input type="number" id="bet-amount" value="10.00" step="1.00">
+                    <button class="step-btn" id="inc-bet">+</button>
+                </div>
+                <div class="quick-bets">
+                    <button data-val="10">10</button>
+                    <button data-val="50">50</button>
+                    <button data-val="100">100</button>
+                    <button data-val="max">Max</button>
+                </div>
+            </div>
+
+            <div class="main-action">
+                <button id="action-btn" class="btn-bet">PLACE BET</button>
+                <div class="info-subtext" id="action-subtext">Next round in 5s</div>
+            </div>
+
+            <div class="control-group">
+                <label>Auto Cashout</label>
+                <div class="input-stepper">
+                    <button class="step-btn" id="dec-auto">-</button>
+                    <input type="number" id="auto-cashout" value="2.00" step="0.10">
+                    <button class="step-btn" id="inc-auto">+</button>
+                </div>
+                <div class="toggle-wrapper">
+                    <label class="switch">
+                        <input type="checkbox" id="auto-cashout-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Auto</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
